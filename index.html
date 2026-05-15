@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Rashaqa - Full Stack Developer</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS (Animate On Scroll) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-sidebar: #1e293b;
+            --text-primary: #1e293b;
+            --text-secondary: #475569;
+            --text-sidebar: #e2e8f0;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --border: #e2e8f0;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 10px 25px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+        }
+
+        .dark {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border: #334155;
+            --card-bg: #1e293b;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 10px 25px -3px rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            display: flex;
+            min-height: 100vh;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 320px;
+            background: var(--bg-sidebar);
+            color: var(--text-sidebar);
+            padding: 3rem 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 10;
+            transition: transform 0.3s;
+        }
+
+        .sidebar .profile-img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--accent);
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .sidebar h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .sidebar .title {
+            font-size: 0.95rem;
+            color: #94a3b8;
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+
+        .sidebar .contact-info {
+            width: 100%;
+            margin-bottom: 2rem;
+        }
+
+        .sidebar .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            word-break: break-word;
+        }
+
+        .sidebar .contact-item i {
+            width: 20px;
+            color: var(--accent);
+            text-align: center;
+        }
+
+        .sidebar .social-links {
+            display: flex;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .sidebar .social-links a {
+            color: #cbd5e1;
+            font-size: 1.3rem;
+            transition: color 0.2s, transform 0.2s;
+        }
+
+        .sidebar .social-links a:hover {
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .sidebar .btn-download {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.7rem 1.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+
+        .sidebar .btn-download:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 320px;
+            flex: 1;
+            padding: 3rem 3rem 2rem;
+            transition: margin-left 0.3s;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: var(--shadow);
+            transition: background 0.2s;
+            font-size: 1.2rem;
+            color: var(--text-primary);
+        }
+
+        .section {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 3px;
+        }
+
+        .about-text {
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--accent);
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+            padding-left: 0.5rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.1rem;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 2px solid var(--bg-primary);
+        }
+
+        .timeline-item h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+
+        .timeline-item .subtitle {
+            font-size: 0.9rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .timeline-item .date {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.6rem;
+        }
+
+        .timeline-item p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 1rem;
+        }
+
+        .skill-badge {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 0.8rem 1rem;
+            text-align: center;
+            font-weight: 500;
+            font-size: 0.9rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .skill-badge:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .portfolio-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid var(--border);
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .portfolio-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+        }
+
+        .portfolio-card .card-body {
+            padding: 1rem;
+        }
+
+        .portfolio-card h3 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .portfolio-card p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        /* Mobile Responsive */
+        .menu-toggle {
+            display: none;
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            z-index: 200;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            font-size: 1.3rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+        }
+
+        @media (max-width: 900px) {
+            body {
+                flex-direction: column;
+            }
+            .sidebar {
+                transform: translateX(-100%);
+                width: 280px;
+                z-index: 50;
+            }
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            .main-content {
+                margin-left: 0;
+                padding: 2rem 1.5rem;
+            }
+            .menu-toggle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .theme-toggle {
+                top: 1rem;
+                right: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Tombol menu mobile -->
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Tombol ganti tema -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle Dark Mode">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <img src="https://raw.githubusercontent.com/rashaqadeclanna29-blip/foto-profil/main/FOTO%203X4%20Baju%20Rapi%20shaqa.jpeg" alt="Foto Profil" class="profile-img" data-aos="zoom-in">
+        <h1 data-aos="fade-up" data-aos-delay="100">M. Rashaqa D. A</h1>
+        <p class="title" data-aos="fade-up" data-aos-delay="200">Full Stack Developer (Amin..)</p>
+        
+        <div class="contact-info" data-aos="fade-up" data-aos-delay="300">
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <span>rashaqa.129@gmail.com</span>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <span>+62 813-2225-9929</span>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Nganjuk, Indonesia</span>
+            </div>
+        </div>
+
+        <div class="social-links" data-aos="fade-up" data-aos-delay="400">
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        </div>
+
+        <a href="#" class="btn-download" data-aos="fade-up" data-aos-delay="500">
+            <i class="fas fa-download me-2"></i> Download CV
+        </a>
+    </aside>
+
+    <!-- Konten Utama -->
+    <main class="main-content">
+        <!-- Tentang Saya -->
+        <section class="section" data-aos="fade-up">
+            <h2 class="section-title">Tentang Saya</h2>
+            <p class="about-text">
+                Saya seorang Full Stack Developer berpengalaman 5+ tahun dalam membangun aplikasi web modern 
+                menggunakan React, Node.js, dan teknologi cloud. Saya bersemangat menciptakan solusi digital 
+                yang efisien, scalable, dan user-friendly. Senang berkolaborasi dalam tim dan terus belajar 
+                teknologi baru untuk memberikan hasil terbaik.
+            </p>
+        </section>
+
+        <!-- Pendidikan -->
+        <section class="section" data-aos="fade-up">
+            <h2 class="section-title">Pendidikan</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h3>S1 Agribisnis/Agriteknologi</h3>
+                    <p class="subtitle">Universitas Brawijaya(Aminn..tahun depan)</p>
+                    <p class="date">2029 - 2034</p>
+                    <p>IPK rata tengah, aktif dalam extra computer dan lomba developer web nasional.</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>Bootcamp Full Stack</h3>
+                    <p class="subtitle">Hacktiv8</p>
+                    <p class="date">2026 - 2029</p>
+                    <p>Mendalami React, Node.js, dan pengembangan aplikasi real-time dan web developer.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pengalaman Kerja -->
+        <section class="section" data-aos="fade-up">
+            <h2 class="section-title">Pengalaman Kerja</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h3>Enginering WIFI Fiber Optic</h3>
+                    <p class="subtitle">TechCorp Indonesia</p>
+                    <p class="date">2025 - Sekarang</p>
+                    <p>Mengoperasikan wifi dan pengecekan dengan cepat sebesar 20%</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>Full Stack Developer</h3>
+                    <p class="subtitle">CV.DIEN'SFOOD</p>
+                    <p class="date">2023 - 2026</p>
+                    <p>Mengembangkan REST API dengan Node.js dan PostgreSQL. Membangun UI dengan React dan Tailwind, serta integrasi payment gateway.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Keterampilan -->
+        <section class="section" data-aos="fade-up">
+            <h2 class="section-title">Keterampilan</h2>
+            <div class="skills-grid">
+                <div class="skill-badge"><i class="fab fa-html5"></i> HTML5</div>
+                <div class="skill-badge"><i class="fab fa-css3-alt"></i> CSS3</div>
+                <div class="skill-badge"><i class="fab fa-js"></i> JavaScript (OTW)</div>
+                <div class="skill-badge"><i class="fab fa-react"></i> React (OTW)</div>
+                <div class="skill-badge"><i class="fab fa-node"></i> Node.js (OTW)</div>
+                <div class="skill-badge"><i class="fas fa-database"></i> PostgreSQL (OTW)</div>
+                <div class="skill-badge"><i class="fab fa-git-alt"></i> Git</div>
+                <div class="skill-badge"><i class="fab fa-docker"></i> Docker (OTW)</div>
+                <div class="skill-badge"><i class="fab fa-python"></i> Python (OTW)</div>
+                <div class="skill-badge"><i class="fas fa-cloud"></i> AWS (OTW)</div>
+            </div>
+        </section>
+
+        <!-- Portofolio -->
+        <section class="section" data-aos="fade-up">
+            <h2 class="section-title">Portofolio</h2>
+            <div class="portfolio-grid">
+                <div class="portfolio-card">
+                    <img src="https://picsum.photos/400/300?random=1" alt="Proyek E-Commerce">
+                    <div class="card-body">
+                        <h3>E-Commerce Dashboard</h3>
+                        <p>Panel admin untuk manajemen produk, pesanan, dan analitik penjualan.</p>
+                    </div>
+                </div>
+                <div class="portfolio-card">
+                    <img src="https://picsum.photos/400/300?random=2" alt="Aplikasi Chat">
+                    <div class="card-body">
+                        <h3>Real-Time Chat App</h3>
+                        <p>Aplikasi chat dengan WebSocket dan fitur notifikasi instan.</p>
+                    </div>
+                </div>
+                <div class="portfolio-card">
+                    <img src="https://picsum.photos/400/300?random=3" alt="Website Portofolio">
+                    <div class="card-body">
+                        <h3>Personal Blog</h3>
+                        <p>Blog pribadi dengan markdown editor dan hosting di Vercel.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 M.Rashaqa.D.A. Dibuat dengan ❤️ menggunakan HTML, CSS & JS.</p>
+        </footer>
+    </main>
+
+    <!-- AOS Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Inisialisasi AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+
+        // Dark Mode Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        const icon = themeToggle.querySelector('i');
+
+        // Cek preferensi sistem atau localStorage
+        if (localStorage.getItem('darkMode') === 'true' ||
+            (!localStorage.getItem('darkMode') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            body.classList.add('dark');
+            icon.classList.replace('fa-moon', 'fa-sun');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark');
+            const isDark = body.classList.contains('dark');
+            localStorage.setItem('darkMode', isDark);
+            if (isDark) {
+                icon.classList.replace('fa-moon', 'fa-sun');
+            } else {
+                icon.classList.replace('fa-sun', 'fa-moon');
+            }
+        });
+
+        // Sidebar Toggle Mobile
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+        });
+
+        // Tutup sidebar jika klik di luar (saat mobile)
+        document.addEventListener('click', (e) => {
+            if (window.innerWidth <= 900 &&
+                !sidebar.contains(e.target) &&
+                !menuToggle.contains(e.target) &&
+                sidebar.classList.contains('active')) {
+                sidebar.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
